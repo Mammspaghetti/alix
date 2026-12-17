@@ -1,0 +1,126 @@
+<header>
+  <div class="container nav">
+    <a href="#" class="logo">
+      <svg viewBox="0 0 40 40" fill="none"><path d="M2 34 15 10l7 12 5-8 11 20z" fill="#3d9ee6"/><path d="m15 10 4 7-4 3-4-3z" fill="#fff"/></svg>
+      Azur Climb
+    </a>
+    <nav><ul>
+      <li><a href="#offre">La salle</a></li>
+      <li><a href="#niveaux">Niveaux</a></li>
+      <li><a href="#tarifs">Tarifs</a></li>
+      <li><a href="#horaires">Horaires</a></li>
+    </ul></nav>
+    <a href="#contact" class="btn btn-primary">Réserver</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="clouds">
+    <div class="cloud" style="width:140px;height:34px;top:18%;animation-delay:-5s"></div>
+    <div class="cloud" style="width:100px;height:26px;top:34%;animation-delay:-22s;animation-duration:55s"></div>
+    <div class="cloud" style="width:180px;height:40px;top:10%;animation-delay:-34s;animation-duration:70s"></div>
+  </div>
+  <div class="container hero-grid">
+    <div>
+      <span class="eyebrow">Bloc · Voie · Cours</span>
+      <h1>Touche le <span>ciel</span>,<br>un pas à la fois.</h1>
+      <p>Une salle d'escalade lumineuse, 1 200&nbsp;m² de murs, pour grimper en toute liberté, que vous soyez débutant ou grimpeur confirmé.</p>
+      <div class="hero-cta">
+        <a href="#tarifs" class="btn btn-primary">Séance découverte</a>
+        <a href="#offre" class="btn btn-ghost">Découvrir la salle</a>
+      </div>
+      <div class="hero-stats">
+        @for (s of stats; track s.valeur) {
+          <div><strong>{{ s.valeur }}</strong><span>{{ s.libelle }}</span></div>
+        }
+      </div>
+    </div>
+    <div class="wall">
+      <img src="assets/Imagebloc.jpg" alt="Grimpeur sur un mur de bloc">
+    </div>
+  </div>
+  <svg class="mountains" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 160V90l180-70 150 80 200-90 220 110 180-70 210 90 180-60 120 40v80z" fill="#c6e5fb"/>
+    <path d="M0 160v-40l220-50 200 60 260-70 240 70 280-60 240 50v40z" fill="#f2f9ff"/>
+  </svg>
+</section>
+
+<section id="offre">
+  <div class="container center">
+    <span class="eyebrow">Pourquoi nous</span>
+    <h2 class="reveal">Un terrain de jeu vertical</h2>
+    <p class="lead reveal">Des espaces pensés pour progresser, se dépasser et partager de bons moments.</p>
+    <div class="cards">
+      @for (a of atouts; track a.titre) {
+        <div class="card reveal"><div class="icon">{{ a.icone }}</div><h3>{{ a.titre }}</h3><p>{{ a.texte }}</p></div>
+      }
+    </div>
+  </div>
+</section>
+
+<section id="niveaux" class="levels">
+  <div class="container center">
+    <span class="eyebrow">Pour tous</span>
+    <h2 class="reveal">Trouve ton niveau</h2>
+    <p class="lead reveal">Les voies sont codées par couleur pour t'aider à choisir ton prochain défi.</p>
+    <div class="level-row">
+      @for (n of niveaux; track n.nom) {
+        <div class="level reveal" [class]="'level reveal ' + n.classe">{{ n.nom }}<small>{{ n.detail }}</small></div>
+      }
+    </div>
+  </div>
+</section>
+
+<section id="tarifs">
+  <div class="container center">
+    <span class="eyebrow">Tarifs</span>
+    <h2 class="reveal">Des formules simples</h2>
+    <p class="lead reveal">Location de chaussons et de baudrier incluse sur les premières séances.</p>
+    <div class="price-grid">
+      @for (t of tarifs; track t.nom) {
+        <div class="price reveal" [class.pop]="t.populaire">
+          @if (t.populaire) { <span class="tag">LE PLUS POPULAIRE</span> }
+          <h3>{{ t.nom }}</h3>
+          <div class="amount">{{ t.prix }}@if (t.unite) {<small>{{ t.unite }}</small>}</div>
+          <ul>
+            @for (l of t.lignes; track l) { <li>{{ l }}</li> }
+          </ul>
+          <a href="#contact" class="btn" [class.btn-primary]="t.populaire" [class.btn-ghost]="!t.populaire">{{ t.bouton }}</a>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<section id="horaires" class="schedule">
+  <div class="container center">
+    <span class="eyebrow">Horaires</span>
+    <h2 class="reveal">Ouvert presque tout le temps</h2>
+    <div class="table reveal">
+      @for (h of horaires; track h.jour) {
+        <div><span>{{ h.jour }}</span><b>{{ h.heures }}</b></div>
+      }
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container">
+    <div class="cta reveal">
+      <h2>Prêt à grimper ?</h2>
+      <p>Laisse-nous ton e-mail, on te recontacte pour réserver ta séance découverte.</p>
+      @if (envoye()) {
+        <p><b>Merci ! On revient vers toi très vite 🧗</b></p>
+      } @else {
+        <form (submit)="envoyer($event)">
+          <input type="email" placeholder="ton@email.com" required aria-label="Adresse e-mail">
+          <button class="btn btn-primary" type="submit">Je me lance</button>
+        </form>
+      }
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">© 2026 Azur Climb · 12 rue des Cimes · contact&#64;azurclimb.fr</div>
+</footer>
