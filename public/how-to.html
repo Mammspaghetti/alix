@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to – Créer et publier ce site</title>
+<link rel="icon" href="favicon.ico">
+<style>
+:root{--sky-50:#f2f9ff;--sky-200:#c6e5fb;--sky-500:#3d9ee6;--sky-700:#1f6bb0;--ink:#12304a;--muted:#5a7690;--accent:#ff8a3d}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--sky-50);line-height:1.65}
+.wrap{width:min(860px,92%);margin-inline:auto}
+header{background:linear-gradient(160deg,#e3f2fd,#9fd2f7);padding:56px 0 48px}
+header a.back{display:inline-block;margin-bottom:24px;font-weight:700;color:var(--sky-700);text-decoration:none}
+h1{font-size:clamp(2rem,5vw,3rem);line-height:1.1;letter-spacing:-.02em}
+header p{color:var(--muted);margin-top:12px;font-size:1.1rem}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.toc a{background:#fff;padding:6px 14px;border-radius:99px;font-size:.9rem;font-weight:600;color:var(--sky-700);text-decoration:none}
+section{background:#fff;border-radius:20px;padding:28px 30px;margin:26px 0;box-shadow:0 10px 30px rgba(61,158,230,.15)}
+h2{display:flex;align-items:center;gap:12px;font-size:1.5rem;margin-bottom:14px}
+h2 .n{flex:none;width:36px;height:36px;border-radius:50%;background:var(--sky-500);color:#fff;display:grid;place-items:center;font-size:1rem}
+h3{margin:18px 0 6px;font-size:1.05rem;color:var(--sky-700)}
+p,li{color:#2c4a63}
+ul,ol{padding-left:22px;margin:8px 0}
+li{margin:4px 0}
+pre{background:#12304a;color:#e8f4ff;padding:14px 16px;border-radius:12px;overflow-x:auto;margin:10px 0;font-size:.92rem}
+code{font-family:Consolas,monospace}
+p code,li code{background:var(--sky-200);color:var(--ink);padding:1px 6px;border-radius:6px;font-size:.9em}
+.tip{background:#fff4ea;border-left:4px solid var(--accent);padding:10px 14px;border-radius:8px;margin:12px 0}
+.file{display:inline-block;font-family:Consolas,monospace;background:var(--sky-200);padding:1px 8px;border-radius:6px;font-size:.9em}
+table{width:100%;border-collapse:collapse;margin:10px 0}
+td,th{text-align:left;padding:8px 10px;border-bottom:1px solid var(--sky-200);vertical-align:top}
+th{color:var(--sky-700)}
+footer{text-align:center;color:var(--muted);padding:30px 0 50px}
+
+.help{position:fixed;right:22px;bottom:22px;z-index:20;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.help .bubble{background:#fff;color:var(--ink);padding:12px 16px;border-radius:16px 16px 4px 16px;box-shadow:0 10px 30px rgba(18,48,74,.25);max-width:260px;font-size:.92rem;line-height:1.4;opacity:0;transform:translateY(8px);pointer-events:none;transition:.25s}
+.help:hover .bubble,.help:focus-within .bubble,.help.open .bubble{opacity:1;transform:none}
+.help .bubble small{display:block;color:var(--muted);margin-top:4px}
+.help a.logo{width:58px;height:58px;border-radius:50%;background:#10a37f;display:grid;place-items:center;box-shadow:0 8px 20px rgba(16,163,127,.5);transition:.2s}
+.help a.logo:hover{transform:scale(1.08)}
+.help svg{width:32px;height:32px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="back" href="./">← Retour au site</a>
+  <h1>Comment on crée ce site<br>et on le met en ligne</h1>
+  <p>De zéro à un site public sur Internet : installation, développement, puis publication gratuite avec GitHub Pages.</p>
+  <nav class="toc">
+    <a href="#install">1. Installer</a><a href="#create">2. Créer</a><a href="#dev">3. Développer</a><a href="#files">4. Les fichiers</a><a href="#git">5. GitHub</a><a href="#deploy">6. Déployer</a>
+  </nav>
+</div></header>
+
+<main class="wrap">
+
+<section id="install">
+  <h2><span class="n">1</span>Installer les outils</h2>
+  <table>
+    <tr><th>Outil</th><th>À quoi ça sert</th><th>Où le télécharger</th></tr>
+    <tr><td><b>Node.js</b> (version LTS)</td><td>Fait tourner Angular et npm (le gestionnaire de paquets).</td><td>nodejs.org</td></tr>
+    <tr><td><b>Visual Studio Code</b></td><td>L'éditeur pour écrire le code.</td><td>code.visualstudio.com</td></tr>
+    <tr><td><b>Git</b></td><td>Envoie le code sur GitHub.</td><td>git-scm.com</td></tr>
+  </table>
+  <h3 id="terminal">Ouvrir un terminal</h3>
+  <p>Le terminal est la fenêtre où l'on tape les commandes. Trois façons de l'ouvrir :</p>
+  <ul>
+    <li><b>Dans VS Code (le plus simple)</b> : menu <b>Terminal → Nouveau terminal</b>, ou le raccourci <code>Ctrl + ù</code> (sur Mac : <code>Ctrl + `</code>). Il s'ouvre en bas, déjà placé dans le dossier du projet.</li>
+    <li><b>Sous Windows</b> : touche <b>Windows</b>, tapez <code>PowerShell</code> (ou <code>cmd</code>), puis Entrée.</li>
+    <li><b>Sous Mac</b> : <code>Cmd + Espace</code>, tapez <code>Terminal</code>, puis Entrée.</li>
+  </ul>
+  <p>Pour aller dans un dossier : <code>cd chemin/du/dossier</code>. Pour valider une commande, appuyez sur <b>Entrée</b>.</p>
+  <div class="tip">Après avoir installé Node.js ou Git, <b>fermez et rouvrez le terminal</b> : sinon il ne connaît pas encore les nouvelles commandes.</div>
+  <p>Vérifier que tout est installé (dans un terminal) :</p>
+<pre><code>node -v
+npm -v
+git --version</code></pre>
+  <p>Puis installer Angular en ligne de commande :</p>
+<pre><code>npm install -g @angular/cli</code></pre>
+</section>
+
+<section id="create">
+  <h2><span class="n">2</span>Créer le projet</h2>
+<pre><code>ng new alix
+cd alix</code></pre>
+  <p>Angular pose quelques questions : choisissez le CSS comme format de styles. Pour ce site, on a aussi accepté le rendu côté serveur (SSR), qu'on transforme ensuite en site statique pour GitHub Pages.</p>
+  <p>Ouvrez ensuite le dossier dans VS Code : <code>code .</code></p>
+  <h3>Récupérer un projet existant</h3>
+  <p>Si le code existe déjà (par exemple après un <code>git clone</code>), on installe simplement ses dépendances :</p>
+<pre><code>npm install      # ou : npm i</code></pre>
+</section>
+
+<section id="dev">
+  <h2><span class="n">3</span>Lancer le site en local</h2>
+<pre><code>ng serve</code></pre>
+  <p>Ouvrez <b>http://localhost:4200</b> dans le navigateur. Chaque fois que vous enregistrez un fichier, la page se met à jour toute seule.</p>
+  <div class="tip">Arrêter le serveur : <code>Ctrl + C</code> dans le terminal.</div>
+</section>
+
+<section id="files">
+  <h2><span class="n">4</span>Quels fichiers modifier ?</h2>
+  <p>Tout se passe dans le dossier <span class="file">src/app/</span>. Le composant principal s'appelle <code>App</code> et tient en trois fichiers :</p>
+  <table>
+    <tr><th>Fichier</th><th>Rôle</th></tr>
+    <tr><td><span class="file">app.html</span></td><td>Le <b>contenu</b> de la page : titres, textes, sections, boutons.</td></tr>
+    <tr><td><span class="file">app.css</span></td><td>Le <b>style</b> propre au composant.</td></tr>
+    <tr><td><span class="file">app.ts</span></td><td>La <b>logique</b> et les données : listes de tarifs, horaires, niveaux… affichées avec <code>@for</code> dans le HTML.</td></tr>
+    <tr><td><span class="file">src/styles.css</span></td><td>Le style <b>global</b> : couleurs, polices, boutons.</td></tr>
+    <tr><td><span class="file">public/</span></td><td>Les images et fichiers statiques (ex. <code>assets/Imagebloc.jpg</code>, cette page).</td></tr>
+    <tr><td><span class="file">src/index.html</span></td><td>La page de base : titre de l'onglet, icône.</td></tr>
+  </table>
+  <h3>Exemple : changer un tarif</h3>
+  <p>Dans <span class="file">app.ts</span>, modifiez la liste <code>tarifs</code> :</p>
+<pre><code>{ nom: 'Séance', prix: '14€', ... }   // changez 14€ en 16€</code></pre>
+  <p>Enregistrez : le site se met à jour dans le navigateur.</p>
+  <h3>Exemple : changer un texte</h3>
+  <p>Dans <span class="file">app.html</span>, cherchez le texte (<code>Ctrl + F</code>) et remplacez-le.</p>
+</section>
+
+<section id="git">
+  <h2><span class="n">5</span>Mettre le code sur GitHub</h2>
+  <ol>
+    <li>Créez un compte gratuit sur <b>github.com</b> (Sign up).</li>
+    <li>Cliquez sur <b>+ → New repository</b>. Donnez un nom (ex. <code>alix</code>), laissez-le <b>Public</b>, puis <b>Create repository</b>.</li>
+    <li>Dans le terminal, à la racine du projet, configurez Git une seule fois :
+<pre><code>git config --global user.name "Votre Nom"
+git config --global user.email "vous@exemple.com"</code></pre></li>
+    <li>Envoyez le code :
+<pre><code>git init
+git add .
+git commit -m "premier commit"
+git branch -M main
+git remote add origin https://github.com/VOTRE-COMPTE/alix.git
+git push -u origin main</code></pre></li>
+  </ol>
+  <div class="tip">Au premier <code>git push</code>, une fenêtre vous demande de vous connecter à GitHub.</div>
+  <p>Pour chaque modification ensuite :</p>
+<pre><code>git add .
+git commit -m "ce que j'ai changé"
+git push</code></pre>
+</section>
+
+<section id="deploy">
+  <h2><span class="n">6</span>Publier avec GitHub Pages</h2>
+  <ol>
+    <li>Le projet contient le fichier <span class="file">.github/workflows/deploy.yml</span>. C'est une <b>GitHub Action</b> : une recette qui, à chaque push, installe le projet, le compile (<code>ng build</code>) et publie le résultat.</li>
+    <li>Sur GitHub, ouvrez le dépôt → <b>Settings → Pages</b>.</li>
+    <li>Dans <b>Source</b>, choisissez <b>GitHub Actions</b>.</li>
+    <li>Allez dans l'onglet <b>Actions</b> : le déploiement tourne (1 à 2 minutes). Une coche verte = c'est en ligne.</li>
+    <li>Votre site est disponible sur :
+<pre><code>https://VOTRE-COMPTE.github.io/alix/</code></pre></li>
+  </ol>
+  <div class="tip">Si le workflow ne s'est pas lancé, refaites un push, ou onglet Actions → <b>Deploy to GitHub Pages</b> → <b>Run workflow</b>.</div>
+  <h3>Le résumé</h3>
+  <p><b>Écrire le code</b> (VS Code) → <b>tester</b> (<code>ng serve</code>) → <b>pousser</b> (<code>git push</code>) → <b>GitHub Actions compile et publie</b> → <b>le site est en ligne</b>.</p>
+</section>
+
+</main>
+<footer>Azur Climb · guide de création du site</footer>
+<div class="help" id="help">
+  <div class="bubble" role="tooltip" id="bubble">
+    <b>Tu as du mal ? Demande à ChatGPT&nbsp;!</b>
+    Copie ton message d'erreur et colle-le dans la conversation.
+    <small>Gratuit, sans compte obligatoire.</small>
+  </div>
+  <a class="logo" href="https://chatgpt.com/" target="_blank" rel="noopener" aria-label="Demander de l'aide à ChatGPT (nouvel onglet)" aria-describedby="bubble">
+    <svg viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true">
+      <g id="p"><path d="M16 4.5a5 5 0 0 1 5 2.6l3.4 5.9"/></g>
+      <use href="#p" transform="rotate(60 16 16)"/><use href="#p" transform="rotate(120 16 16)"/>
+      <use href="#p" transform="rotate(180 16 16)"/><use href="#p" transform="rotate(240 16 16)"/><use href="#p" transform="rotate(300 16 16)"/>
+    </svg>
+  </a>
+</div>
+<script>
+// Sur téléphone (pas de survol) : l'infobulle s'affiche au premier tap sur le logo
+var h=document.getElementById('help');
+h.querySelector('.logo').addEventListener('click',function(e){
+  if(matchMedia('(hover:none)').matches&&!h.classList.contains('open')){e.preventDefault();h.classList.add('open');}
+});
+</script>
+</body>
+</html>
